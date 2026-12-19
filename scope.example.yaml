@@ -1,0 +1,43 @@
+# 渗透测试范围（唯一真相）。未填完不得发起主动请求。
+# 解析方式：yq（scripts 依赖）。改完跑 scripts/env-check.sh 校验。
+
+meta:
+  project: ""                # 项目名
+  owner: ""                  # 授权人（书面授权签署方）
+  authorization_ref: ""      # 书面授权凭证：邮件 / 工单 / 合同编号
+  authorized_at: ""          # 授权日期 YYYY-MM-DD
+  tester: ""                 # 执行人
+  emergency_contact: ""      # 应急联络（发现 P0 立即通知）
+
+window:                      # 允许测试的时间窗（本地时区）
+  start: ""                  # YYYY-MM-DD HH:MM
+  end: ""                    # YYYY-MM-DD HH:MM
+
+targets:
+  # 主目标，示例：
+  # - host: example.com
+  #   type: web               # web | api | admin
+  #   entry: https://example.com
+  #   note: 生产前台
+  []
+
+out_of_scope: []             # 明确排除的域名 / IP / 路径；建议含第三方 CDN、支付、SaaS
+
+accounts:                    # B 端后台测试账号（不同角色，用于越权测试）
+  # - role: super_admin
+  #   username: ""
+  #   password_env: PENTEST_PW_SUPER     # 口令只走环境变量，不落盘
+  # - role: normal_user
+  #   username: ""
+  #   password_env: PENTEST_PW_USER
+  # - role: readonly
+  #   username: ""
+  #   password_env: PENTEST_PW_READONLY
+
+limits:
+  max_rps: 10                # 扫描类请求速率上限
+  max_concurrency: 5
+  allow_write_tests: false   # 是否允许写入类验证（改数据 / 上传），默认关
+  allow_auth_bruteforce: false
+
+environment: production      # production | staging | dev

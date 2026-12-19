@@ -1,0 +1,6 @@
+# 角色权限矩阵输入：method<TAB>完整URL[<TAB>JSON body]
+# 只填自己已确认存在的接口（来自 recon/endpoints.txt 或后台抓包）
+# 示例：
+# GET	https://api.example.com/api/v1/orders/1001
+# GET	https://api.example.com/api/v1/users
+# GET	https://admin.example.com/api/admin/export

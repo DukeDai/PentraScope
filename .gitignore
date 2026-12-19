@@ -1,0 +1,32 @@
+# ===== 绝不入库：凭证 =====
+.secrets.env
+*.token
+*.key
+*.pem
+
+# ===== 不入库：真实范围与目标数据 =====
+scope.yaml
+evidence/
+scan/
+recon/subdomains.txt
+recon/subdomains.raw
+recon/httpx.jsonl
+recon/httpx.tsv
+recon/alive.txt
+recon/nmap.*
+recon/ports.txt
+recon/katana.txt
+recon/endpoints.txt
+recon/common-paths.txt
+recon/common-paths.jsonl
+recon/.hosts
+recon/.oos
+recon/.sub-sorted
+
+# ===== 不入库：第三方二进制与模板（约 600 MB，用 scripts/vendor-tools.sh 复现）=====
+tools/
+
+# ===== 系统噪音 =====
+.DS_Store
+__pycache__/
+*.pyc
